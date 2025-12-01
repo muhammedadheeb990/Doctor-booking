@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  Doctors
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center my-4">Our Doctors</h1>
+<hr>
+
+<div class="container bg-light py-4">
+  <div class="row justify-content-center">
+    {% for d in doctors %}
+      <div class="col-sm-6 col-md-4 col-lg-3 mb-4 d-flex align-items-stretch">
+        <div class="card text-center w-100 doctor-card">
+          <img src="{{ d.doc_image.url }}" class="card-img-top" alt="Image of Dr {{ d.doc_name }}">
+          <div class="card-body">
+            <h5 class="card-title">Dr {{ d.doc_name }}</h5>
+            <p class="card-text">{{ d.doc_spec }}</p>
+            <h6>{{ d.dep_name }} Department</h6>
+            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#doctorModal{{ d.id }}">
+              View Profile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div class="modal fade" id="doctorModal{{ d.id }}" tabindex="-1" aria-labelledby="doctorModalLabel{{ d.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content doctor-modal">
+            <div class="modal-header bg-primary text-white">
+              <h5 class="modal-title" id="doctorModalLabel{{ d.id }}">Dr {{ d.doc_name }} - {{ d.dep_name }} Department</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+              <img src="{{ d.doc_image.url }}" class="img-fluid rounded mb-3 doctor-modal-img" alt="Image of Dr {{ d.doc_name }}">
+              <p><strong>Specialization:</strong> {{ d.doc_spec }}</p>
+              <p><strong>Experience:</strong> {{ d.doc_experience }} years</p>
+              <p><strong>Contact:</strong> {{ d.doc_contact }}</p>
+              <p><strong>About:</strong> {{ d.doc_about }}</p>
+              <!-- Social Icons -->
+              <div class="social-icons mt-3">
+                {% if d.doc_facebook %}
+                  <a href="{{ d.doc_facebook }}" target="_blank"><i class="fab fa-facebook fa-lg mx-2"></i></a>
+                {% endif %}
+                {% if d.doc_twitter %}
+                  <a href="{{ d.doc_twitter }}" target="_blank"><i class="fab fa-twitter fa-lg mx-2"></i></a>
+                {% endif %}
+                {% if d.doc_linkedin %}
+                  <a href="{{ d.doc_linkedin }}" target="_blank"><i class="fab fa-linkedin fa-lg mx-2"></i></a>
+                {% endif %}
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  /* Card Styles */
+  .doctor-card {
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+
+  .doctor-card img {
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+
+  .doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 25px rgba(0,0,0,0.2);
+  }
+
+  /* Modal Styles */
+  .doctor-modal {
+    border-radius: 15px;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .doctor-modal-img {
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .modal-header.bg-primary {
+    border-bottom: none;
+  }
+
+  .modal-body p {
+    color: #555;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Social Icons */
+  .social-icons a {
+    color: #007bff;
+    transition: color 0.3s;
+  }
+
+  .social-icons a:hover {
+    color: #0056b3;
+  }
+
+  /* Fade-in Animation */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+
+<!-- Make sure FontAwesome is included for social icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+{% endblock %}

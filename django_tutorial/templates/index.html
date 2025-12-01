@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<style>
+  /* Carousel Styling */
+  .carousel-caption {
+    bottom: 20%;
+  }
+
+  .carousel-caption h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+
+  .carousel-caption p {
+    font-size: 1.1rem;
+  }
+
+  /* Animated Text */
+  .animated-text span {
+    color: #0d6efd;
+    display: inline-block;
+    animation: fadeWords 6s infinite;
+  }
+
+  @keyframes fadeWords {
+    0%, 20% { opacity: 1; transform: translateY(0); }
+    25%, 45% { opacity: 0; transform: translateY(-20px); }
+    50%, 70% { opacity: 1; transform: translateY(0); }
+    75%, 100% { opacity: 0; transform: translateY(20px); }
+  }
+
+  /* Buttons */
+  .hero-btn {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+    text-decoration: none;
+  }
+
+  .hero-btn:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+  }
+
+  /* Overlay Effect */
+  .carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(13,110,253,0.6), rgba(255,255,255,0.1));
+  }
+
+  /* Intro Section */
+  .intro-section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+  }
+
+  .intro-section h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 15px;
+  }
+
+  .intro-section p {
+    color: #555;
+    font-size: 1.05rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Services Section */
+  .services-section {
+    background-color: white;
+    padding: 70px 20px;
+    text-align: center;
+  }
+
+  .services-section h2 {
+    color: #0d6efd;
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+
+  .service-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.4s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .service-card i {
+    font-size: 2.5rem;
+    color: #0d6efd;
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 768px) {
+    .carousel-caption h1 {
+      font-size: 1.8rem;
+    }
+    .carousel-caption p {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+<!-- ===================== -->
+<!-- Hero Carousel Section -->
+<!-- ===================== -->
+<div id="carouselHero" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active position-relative">
+      <img src="{% static 'images/car1.jpg' %}" class="d-block w-100" style="height: 550px; object-fit: cover;">
+      <div class="carousel-overlay"></div>
+      <div class="carousel-caption text-start text-light">
+        <h1>
+          <span class="animated-text">
+            <span>Trusted Healthcare</span>
+            <span>Expert Doctors</span>
+            <span>24/7 Medical Support</span>
+          </span>
+        </h1>
+        <p>Your health and safety are our top priorities.</p>
+        <a href="{% url 'booking' %}" class="hero-btn">Book Appointment</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== -->
+<!-- Intro Section -->
+<!-- ===================== -->
+<section class="intro-section">
+  <h2>Welcome to <span class="highlight">MedCare Hospital</span></h2>
+  <p>
+    At MedCare, we provide world-class healthcare services with compassion, innovation, and excellence.  
+    Our team of <span class="highlight">qualified doctors</span>, <span class="highlight">modern facilities</span>, and <span class="highlight">dedicated staff</span> ensures that you receive the best medical attention 24/7.
+  </p>
+</section>
+
+<!-- ===================== -->
+<!-- Services Section -->
+<!-- ===================== -->
+<section class="services-section">
+  <h2>Our Services</h2>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-heartbeat"></i>
+          <h4>Cardiology</h4>
+          <p>Advanced heart care and diagnostics using modern equipment and experienced specialists.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-brain"></i>
+          <h4>Neurology</h4>
+          <p>Comprehensive neurological treatment and rehabilitation for a healthy nervous system.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-child"></i>
+          <h4>Pediatrics</h4>
+          <p>Complete child healthcare, from vaccination to advanced pediatric care.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-x-ray"></i>
+          <h4>Radiology</h4>
+          <p>High-quality imaging and scanning services for quick and accurate diagnosis.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-stethoscope"></i>
+          <h4>General Medicine</h4>
+          <p>Expert consultation, diagnosis, and preventive care for all your health concerns.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-ambulance"></i>
+          <h4>Emergency</h4>
+          <p>24/7 emergency services equipped to handle all critical medical situations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FontAwesome for icons -->
+<script src="https://kit.fontawesome.com/a2e0b7f9f0.js" crossorigin="anonymous"></script>
+
+{% endblock %}

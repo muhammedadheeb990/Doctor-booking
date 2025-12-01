@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Departments
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Our Departments</h1>
+    <hr class="mb-5" style="border-top: 3px solid #0d6efd; width: 100px; margin: auto;">
+
+    <div class="row justify-content-center g-4">
+        {% for d in dept %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-lg border-0 department-card" style="overflow: hidden; border-radius: 15px; transition: transform 0.4s, box-shadow 0.4s;">
+                <div class="card-body text-center bg-info text-white p-4">
+                    <h3 class="card-title mb-3">{{ d.dep_name }}</h3>
+                    <p class="card-text">{{ d.dep_description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.department-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3);
+}
+
+.card-body {
+    transition: background 0.3s;
+}
+
+.department-card:hover .card-body {
+    background: #0b5ed7; /* Darker blue on hover */
+}
+</style>
+
+{% endblock %}

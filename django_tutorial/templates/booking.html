@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Make an Appointment{% endblock %}
+
+{% block content %}
+<!-- Page Heading -->
+<h1 class="text-center mt-5 fw-bold text-gradient" data-aos="fade-down">
+  Make an Appointment
+</h1>
+<hr class="w-25 mx-auto mb-5 hr-gradient" data-aos="fade-down" data-aos-delay="200">
+
+<div class="container my-5" data-aos="zoom-in" data-aos-delay="300">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8 col-sm-10 glass-card p-5 rounded-4 shadow-lg border border-light-subtle">
+      <form action="" method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="text-center mt-4">
+          <button class="btn-gradient px-5 py-2 rounded-pill fw-semibold shadow" type="submit">
+            Book Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+/* === Premium Page Background === */
+body {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff, #e0f7ff);
+  background-attachment: fixed;
+}
+
+/* === Gradient Heading === */
+.text-gradient {
+  background: linear-gradient(90deg, #007bff, #6610f2, #6f42c1);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === Gradient Horizontal Line === */
+.hr-gradient {
+  border: 0;
+  height: 3px;
+  background: linear-gradient(to right, #007bff, #6f42c1);
+  border-radius: 50px;
+}
+
+/* === Glassmorphism Card === */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* === Form Field Styling === */
+form label {
+  font-weight: 600;
+  color: #333;
+}
+
+form input, form select, form textarea {
+  border-radius: 12px !important;
+  border: 1px solid #ced4da !important;
+  padding: 10px 15px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* === Gradient Button === */
+.btn-gradient {
+  background: linear-gradient(90deg, #007bff, #6610f2);
+  color: #fff;
+  border: none;
+  transition: all 0.4s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(90deg, #6610f2, #007bff);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(102, 16, 242, 0.35);
+}
+
+/* === AOS Transition Tweaks === */
+[data-aos] {
+  transition: all 0.8s ease-in-out;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+
+<section class="about-section text-center py-5">
+  <div class="container">
+    <h1 class="text-gradient mb-4">About Our Hospital</h1>
+    <hr class="hr-gradient w-25 mx-auto mb-5">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4 mx-auto text-start about-card bg-white">
+      <p class="lead text-muted">
+        Welcome to <span class="text-primary fw-bold">CarePoint Hospital</span> — where compassion meets technology.
+        Our mission is to deliver exceptional healthcare through innovation, expertise, and dedication.
+      </p>
+
+      <p class="mt-4 text-muted">
+        Founded in 2005, CarePoint has grown into one of the leading medical institutions, known for patient-centered care
+        and advanced medical facilities. Our team of experienced doctors, nurses, and support staff work together to ensure
+        every patient receives personalized treatment with empathy and precision.
+      </p>
+
+      <p class="mt-4 text-muted">
+        We specialize in general medicine, cardiology, pediatrics, surgery, and more — with a vision to create a healthier,
+        happier community. Your trust is our strength.
+      </p>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'booking' %}" class="btn btn-primary btn-lg rounded-pill shadow-sm pulse-btn">
+          Book an Appointment
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="row mt-5 justify-content-center">
+      <div class="col-md-4 mb-4">
+        <div class="highlight-box">
+          <h3 class="text-primary">🏥 15+</h3>
+          <p class="text-muted">Years of Trusted Service</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="highlight-box">
+          <h3 class="text-primary">👨‍⚕️ 50+</h3>
+          <p class="text-muted">Qualified Doctors</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="highlight-box">
+          <h3 class="text-primary">💙 10K+</h3>
+          <p class="text-muted">Happy Patients</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Team Section -->
+    <div class="team-section mt-5">
+      <h2 class="text-gradient mb-4">Our Expert Doctors</h2>
+      <hr class="hr-gradient w-25 mx-auto mb-5">
+
+      <div class="row justify-content-center">
+        {% for doctor in doctors %}
+        <div class="col-md-3 mb-4">
+          <div class="team-card text-center p-3 bg-white shadow-sm">
+            <img src="{{ doctor.doc_image.url }}" class="rounded-circle img-fluid doctor-img mb-3" alt="Doctor Image">
+            <h5 class="text-primary fw-bold">Dr {{ doctor.doc_name }}</h5>
+            <p class="text-muted mb-1">{{ doctor.dep_name }}</p>
+            <small class="text-secondary">{{ doctor.doc_spec }}</small>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <style>
+  /* Team Section */
+  .team-card {
+    background: #d0ebff; /* Light blue background */
+    border: 3px solid #ffffff; /* White border */
+    border-radius: 20px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.1);
+  }
+
+  .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+  }
+
+  .doctor-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #ffffff; /* White border */
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .team-card:hover .doctor-img {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+  }
+
+  .text-primary {
+    color: #007bff !important;
+  }
+
+  .text-muted {
+    color: #555 !important;
+  }
+</style>
+
+
+
+{% endblock %}
